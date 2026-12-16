@@ -115,8 +115,8 @@ export const SpeedWidgetApp: React.FC = () => {
           WebkitBackdropFilter: `blur(${Math.round(6 + settings.widgetOpacity * 16)}px)`,
           border: dragOver
             ? "1.5px solid #00E5FF"
-            : `1px solid rgba(0, 229, 255, ${(0.18 + settings.widgetOpacity * 0.28).toFixed(2)})`,
-          boxShadow: `0 8px 28px rgba(0, 0, 0, ${(0.15 + settings.widgetOpacity * 0.45).toFixed(2)}), inset 0 1px 0 rgba(255, 255, 255, 0.08)`,
+            : `1px solid rgba(0, 229, 255, ${(0.22 + settings.widgetOpacity * 0.3).toFixed(2)})`,
+          boxShadow: "inset 0 1px 0 rgba(255, 255, 255, 0.08)",
         }}
       >
         {dragOver ? (
