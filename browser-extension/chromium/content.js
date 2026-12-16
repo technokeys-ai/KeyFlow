@@ -97,10 +97,29 @@
     return false;
   }
 
-  function sendUrlToKeyFlow(url, openInspector, feedbackEl, originalHtml) {
-    if (feedbackEl) {
-      feedbackEl.innerHTML = `<span style="color:#00E5FF;font-weight:700;">Sending...</span>`;
+  function setButtonLabel(el, text, color, showArrow = false) {
+    if (!el) return;
+    const nodes = [];
+    if (showArrow) {
+      const arrow = document.createElement("span");
+      arrow.textContent = "↓";
+      arrow.style.color = "#00E5FF";
+      arrow.style.fontWeight = "900";
+      arrow.style.marginRight = "5px";
+      nodes.push(arrow);
     }
+    const span = document.createElement("span");
+    span.textContent = text;
+    if (color) {
+      span.style.color = color;
+      span.style.fontWeight = "700";
+    }
+    nodes.push(span);
+    el.replaceChildren(...nodes);
+  }
+
+  function sendUrlToKeyFlow(url, openInspector, feedbackEl, defaultLabel) {
+    setButtonLabel(feedbackEl, "Sending...", "#00E5FF", false);
     try {
       api.runtime.sendMessage(
         {
@@ -112,21 +131,21 @@
           const err = api.runtime?.lastError;
           if (feedbackEl) {
             if (!err && resp?.ok) {
-              feedbackEl.innerHTML = `<span style="color:#10B981;font-weight:700;">✓ Sent to KeyFlow</span>`;
+              setButtonLabel(feedbackEl, "✓ Sent to KeyFlow", "#10B981", false);
             } else {
-              feedbackEl.innerHTML = `<span style="color:#F43F5E;font-weight:700;">Open KeyFlow App</span>`;
+              setButtonLabel(feedbackEl, "Open KeyFlow App", "#F43F5E", false);
             }
             setTimeout(() => {
-              feedbackEl.innerHTML = originalHtml;
+              setButtonLabel(feedbackEl, defaultLabel, null, true);
             }, 2000);
           }
         }
       );
     } catch {
       if (feedbackEl) {
-        feedbackEl.innerHTML = `<span style="color:#F59E0B;font-weight:700;">Reload Page (F5)</span>`;
+        setButtonLabel(feedbackEl, "Reload Page (F5)", "#F59E0B", false);
         setTimeout(() => {
-          feedbackEl.innerHTML = originalHtml;
+          setButtonLabel(feedbackEl, defaultLabel, null, true);
         }, 2000);
       }
     }
@@ -216,8 +235,8 @@
 
     const mainBtn = document.createElement("button");
     mainBtn.type = "button";
-    const defaultHtml = `<span style="color:#00E5FF;font-weight:900;margin-right:6px;">↓</span><span>Download with KeyFlow</span>`;
-    mainBtn.innerHTML = defaultHtml;
+    const defaultLabel = "Download with KeyFlow";
+    setButtonLabel(mainBtn, defaultLabel, null, true);
     Object.assign(mainBtn.style, {
       all: "unset",
       display: "flex",
@@ -232,7 +251,7 @@
       const targetUrl = isVideoPlatformPage()
         ? location.href
         : detectedStreams[0] || safeSrc || location.href;
-      sendUrlToKeyFlow(targetUrl, true, mainBtn, defaultHtml);
+      sendUrlToKeyFlow(targetUrl, true, mainBtn, defaultLabel);
     });
 
     const closeBtn = document.createElement("button");
@@ -277,8 +296,8 @@
     const btn = document.createElement("button");
     btn.id = "keyflow-hover-capture";
     btn.type = "button";
-    const defaultHtml = `<span style="color:#00E5FF;font-weight:900;margin-right:4px;">↓</span><span>KeyFlow</span>`;
-    btn.innerHTML = defaultHtml;
+    const defaultLabel = "KeyFlow";
+    setButtonLabel(btn, defaultLabel, null, true);
     Object.assign(btn.style, {
       position: "fixed",
       zIndex: "2147483647",
@@ -299,7 +318,7 @@
       e.preventDefault();
       e.stopPropagation();
       if (hoveredTargetUrl) {
-        sendUrlToKeyFlow(hoveredTargetUrl, hoveredIsMedia, btn, defaultHtml);
+        sendUrlToKeyFlow(hoveredTargetUrl, hoveredIsMedia, btn, defaultLabel);
       }
     });
     (document.body || document.documentElement).appendChild(btn);
