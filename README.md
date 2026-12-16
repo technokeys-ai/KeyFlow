@@ -11,7 +11,11 @@
     <a href="https://github.com/technokeys-ai/KeyFlow/releases/latest"><img src="https://img.shields.io/github/v/release/technokeys-ai/KeyFlow?style=for-the-badge&color=00E5FF&label=Download" alt="Latest Release" /></a>
     <img src="https://img.shields.io/badge/Engine-100%25%20Rust-orange?style=for-the-badge&logo=rust" alt="100% Rust" />
     <img src="https://img.shields.io/badge/Shell-Tauri%20v2-A855F7?style=for-the-badge&logo=tauri" alt="Tauri v2" />
-    <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-10B981?style=for-the-badge" alt="Cross-Platform" />
+  </p>
+  <p>
+    <a href="https://github.com/technokeys-ai/KeyFlow/releases/latest/download/KeyFlow-Setup-v0.1.0-x64.exe"><img src="https://img.shields.io/badge/Windows-Download%20x64-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Download for Windows" /></a>
+    <a href="https://github.com/technokeys-ai/KeyFlow/releases/latest/download/KeyFlow_0.1.0_aarch64.dmg"><img src="https://img.shields.io/badge/macOS-Download%20DMG-10B981?style=for-the-badge&logo=apple&logoColor=white" alt="Download for macOS" /></a>
+    <a href="https://github.com/technokeys-ai/KeyFlow/releases/latest/download/KeyFlow_0.1.0_amd64.AppImage"><img src="https://img.shields.io/badge/Linux-Download%20AppImage-F59E0B?style=for-the-badge&logo=linux&logoColor=white" alt="Download for Linux" /></a>
   </p>
 </div>
 
@@ -40,9 +44,23 @@
   <img src="docs/assets/browser-video-capture-button.png" alt="Floating Download with KeyFlow Capture Button" width="240" />
 </p>
 
-### 🎬 Video Demos
-- **YouTube Media Pro Inspector & Live Download Demo:** [`youtube-download-demo.mp4`](docs/assets/youtube-download-demo.mp4)
-- **Command Palette (`Ctrl+K`) & UI Tour:** [`command-palette-and-ui-tour.mp4`](docs/assets/command-palette-and-ui-tour.mp4)
+### 🎬 Live Video Demos
+
+#### YouTube Media Pro Inspector & Live Download Demo
+<p align="center">
+  <img src="docs/assets/youtube-download-demo.webp" alt="YouTube Media Pro Inspector & Live Download Demo" width="820" />
+</p>
+<p align="center">
+  <a href="https://github.com/technokeys-ai/KeyFlow/raw/main/docs/assets/youtube-download-demo.mp4">▶ Download Full HD MP4</a>
+</p>
+
+#### Command Palette (`Ctrl+K`) & UI Walkthrough
+<p align="center">
+  <img src="docs/assets/command-palette-and-ui-tour.webp" alt="Command Palette & UI Tour" width="820" />
+</p>
+<p align="center">
+  <a href="https://github.com/technokeys-ai/KeyFlow/raw/main/docs/assets/command-palette-and-ui-tour.mp4">▶ Download Full HD MP4</a>
+</p>
 
 - **Smart Pre-Download Inspector:** Preview thumbnail, channel, duration, and every real resolution (`8K / 4K UHD`, `2K QHD`, `1080p`, `720p`) or **Audio Only** (`MP3 / M4A / FLAC`).
 - **Real Per-Video Subtitles (`.srt`) & Native Chapters:** Automatically detects only the real subtitles available in each video, embeds/splits chapters (visible in **PotPlayer**, **VLC**, **MPV**), and saves/embeds thumbnails.
@@ -67,12 +85,16 @@
 
 ## 📥 Download & Installation
 
-Grab the latest release for your OS from [**GitHub Releases**](https://github.com/technokeys-ai/KeyFlow/releases/latest):
+Grab the latest release directly for your OS (or browse all assets on [**GitHub Releases**](https://github.com/technokeys-ai/KeyFlow/releases/latest)):
 
-- **Windows (x64 & x86):** `KeyFlow-Setup-vX.X.X-x64.exe` (Custom Branded Installer) or `KeyFlow-Portable-vX.X.X-x64.exe`
-- **macOS (Apple Silicon & Intel):** `.dmg`
-- **Linux (x64):** `.deb` & `.AppImage`
-- **Browser Extensions:** `KeyFlow-Extension-Chromium-vX.X.X.zip` & `KeyFlow-Extension-Firefox-vX.X.X.xpi`
+| Platform | Direct Download (Latest Release) |
+| :--- | :--- |
+| **Windows (64-bit x64)** | [**KeyFlow Setup Installer (x64)**](https://github.com/technokeys-ai/KeyFlow/releases/latest/download/KeyFlow-Setup-v0.1.0-x64.exe) • [**Portable (x64)**](https://github.com/technokeys-ai/KeyFlow/releases/latest/download/KeyFlow-Portable-v0.1.0-x64.exe) |
+| **Windows (32-bit x86)** | [**KeyFlow Setup Installer (x86)**](https://github.com/technokeys-ai/KeyFlow/releases/latest/download/KeyFlow-Setup-v0.1.0-x86.exe) • [**Portable (x86)**](https://github.com/technokeys-ai/KeyFlow/releases/latest/download/KeyFlow-Portable-v0.1.0-x86.exe) |
+| **macOS (Apple Silicon)** | [**KeyFlow `.dmg` (arm64)**](https://github.com/technokeys-ai/KeyFlow/releases/latest/download/KeyFlow_0.1.0_aarch64.dmg) |
+| **macOS (Intel x64)** | [**KeyFlow `.dmg` (x64)**](https://github.com/technokeys-ai/KeyFlow/releases/latest/download/KeyFlow_0.1.0_x64.dmg) |
+| **Linux (x64)** | [**Debian / Ubuntu (`.deb`)**](https://github.com/technokeys-ai/KeyFlow/releases/latest/download/KeyFlow_0.1.0_amd64.deb) • [**AppImage (`.AppImage`)**](https://github.com/technokeys-ai/KeyFlow/releases/latest/download/KeyFlow_0.1.0_amd64.AppImage) |
+| **Browser Extensions** | [**Chromium (`.zip`)**](https://github.com/technokeys-ai/KeyFlow/releases/latest/download/KeyFlow-Extension-Chromium-v0.1.0.zip) • [**Firefox (`.xpi`)**](https://github.com/technokeys-ai/KeyFlow/releases/latest/download/KeyFlow-Extension-Firefox-v0.1.0.xpi) • [**Firefox Add-ons Store**](https://addons.mozilla.org/firefox/addon/keyflow-download-manager/) |
 
 ---
 

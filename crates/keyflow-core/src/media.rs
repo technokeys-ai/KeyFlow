@@ -209,6 +209,7 @@ pub async fn ensure_ytdlp_binary() -> Result<PathBuf, String> {
 }
 
 fn hidden_command<S: AsRef<std::ffi::OsStr>>(program: S) -> Command {
+    #[allow(unused_mut)]
     let mut cmd = Command::new(program);
     #[cfg(windows)]
     {
