@@ -1,0 +1,33 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "KeyFlow Setup",
+  "version": "0.1.0",
+  "identifier": "com.technokeys.keyflow.setup",
+  "build": {
+    "frontendDist": "ui"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "installer",
+        "title": "KeyFlow Setup — Crafted by TechnoKeys",
+        "url": "index.html",
+        "width": 580,
+        "height": 495,
+        "decorations": false,
+        "transparent": false,
+        "backgroundColor": "#0B0E14",
+        "center": true,
+        "visible": false,
+        "resizable": false
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": false
+  }
+}

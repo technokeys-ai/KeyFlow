@@ -1,0 +1,174 @@
+name: Release KeyFlow (Windows, macOS, Linux & Extensions)
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-extensions:
+    name: Package Browser Extensions (Chromium & Firefox)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Package Chromium (.zip) & Firefox (.xpi) extensions
+        shell: bash
+        run: |
+          TAG="${GITHUB_REF_NAME:-v0.1.0}"
+          mkdir -p release
+          (cd browser-extension/chromium && zip -r "../../release/KeyFlow-Extension-Chromium-${TAG}.zip" .)
+          (cd browser-extension/firefox && zip -r "../../release/KeyFlow-Extension-Firefox-${TAG}.xpi" .)
+
+      - name: Upload Extension Release Assets
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            release/KeyFlow-Extension-Chromium-*.zip
+            release/KeyFlow-Extension-Firefox-*.xpi
+
+  publish-windows-studio:
+    name: Build Windows ${{ matrix.arch }} (Custom KeyFlow Studio Installer + Portable)
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x64
+            target: x86_64-pc-windows-msvc
+          - arch: x86
+            target: i686-pc-windows-msvc
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Setup Rust stable (${{ matrix.target }})
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - name: Rust cache
+        uses: swatinem/rust-cache@v2
+        with:
+          key: win-${{ matrix.arch }}
+
+      - name: Install frontend dependencies & build UI
+        run: |
+          npm ci
+          npm run build
+
+      - name: Run keyflow-core tests
+        if: matrix.arch == 'x64'
+        run: cargo test -p keyflow-core
+
+      - name: Build KeyFlow.exe (Release ${{ matrix.arch }})
+        run: cargo build --release --target ${{ matrix.target }} -p keyflow-app
+
+      - name: Stage release payload (${{ matrix.arch }})
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}"
+          if (-not $tag -or $tag -eq "main") { $tag = "v0.1.0" }
+          New-Item -ItemType Directory -Force release | Out-Null
+          Copy-Item -Force "target\${{ matrix.target }}\release\keyflow-app.exe" release\KeyFlow.exe
+          Copy-Item -Recurse -Force browser-extension release\browser-extension
+          Copy-Item -Force release\KeyFlow.exe "release\KeyFlow-Portable-$tag-${{ matrix.arch }}.exe"
+
+      - name: Build Custom Branded Windows Installer (installer-studio, Zstd, Zero NSIS, ${{ matrix.arch }})
+        shell: pwsh
+        working-directory: installer-studio
+        run: |
+          $tag = "${{ github.ref_name }}"
+          if (-not $tag -or $tag -eq "main") { $tag = "v0.1.0" }
+          cargo build --release --target ${{ matrix.target }} --bin keyflow-installer
+          Copy-Item -Force "target\${{ matrix.target }}\release\keyflow-installer.exe" "..\release\KeyFlow-Setup-$tag-${{ matrix.arch }}.exe"
+
+      - name: Publish Windows Release Assets (${{ matrix.arch }})
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            release/KeyFlow-Setup-*-${{ matrix.arch }}.exe
+            release/KeyFlow-Portable-*-${{ matrix.arch }}.exe
+
+  publish-macos-linux:
+    name: Build ${{ matrix.platform }}
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: macOS-arm64
+            runner: macos-latest
+            args: --target aarch64-apple-darwin
+          - platform: macOS-x64
+            runner: macos-13
+            args: --target x86_64-apple-darwin
+          - platform: Linux-x64
+            runner: ubuntu-22.04
+            args: ""
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Remove Windows-only installer-studio so tauri-action discovers src-tauri cleanly
+        run: rm -rf installer-studio
+
+      - name: Enable Tauri bundle for macOS/Linux
+        run: |
+          node -e '
+            const fs = require("fs");
+            const p = "src-tauri/tauri.conf.json";
+            const cfg = JSON.parse(fs.readFileSync(p, "utf8"));
+            cfg.bundle.active = true;
+            cfg.bundle.targets = process.platform === "darwin" ? ["dmg", "app"] : ["deb", "appimage"];
+            fs.writeFileSync(p, JSON.stringify(cfg, null, 2));
+          '
+
+      - name: Install Linux webkit & appindicator dependencies
+        if: matrix.runner == 'ubuntu-22.04'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Setup Rust stable
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.platform == 'macOS-arm64' && 'aarch64-apple-darwin' || matrix.platform == 'macOS-x64' && 'x86_64-apple-darwin' || 'x86_64-unknown-linux-gnu' }}
+
+      - name: Rust cache
+        uses: swatinem/rust-cache@v2
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Build & Publish macOS/Linux Release via tauri-action
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: ${{ github.ref_name }}
+          releaseName: "KeyFlow ${{ github.ref_name }}"
+          releaseDraft: false
+          prerelease: false
+          args: ${{ matrix.args }}

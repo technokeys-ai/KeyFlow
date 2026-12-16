@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KeyFlow Setup — Crafted by TechnoKeys</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+      html, body {
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(circle at 15% 0%, rgba(0, 229, 255, 0.12), transparent 48%),
+                    radial-gradient(circle at 88% 100%, rgba(168, 85, 247, 0.14), transparent 50%),
+                    #0b0e14;
+        color: #eef2f8;
+        font-family: "Segoe UI", system-ui, sans-serif;
+        overflow: hidden;
+      }
+      .shell {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        border: 1px solid rgba(0, 229, 255, 0.22);
+      }
+      .titlebar {
+        height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 14px;
+        background: rgba(16, 21, 32, 0.78);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      }
+      .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 13px; }
+      .brand small { color: #8b9bb4; font-weight: 500; font-size: 11px; }
+      .win-btns { display: flex; gap: 6px; }
+      .win-btn {
+        width: 28px; height: 28px; border-radius: 8px; border: none;
+        background: transparent; color: #94a3b8; cursor: pointer; font-size: 14px;
+      }
+      .win-btn:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+      .win-btn.close:hover { background: #e11d48; color: #fff; }
+      .body {
+        flex: 1;
+        padding: 22px 26px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .hero { display: flex; align-items: center; gap: 16px; }
+      .hero h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+      .hero p { font-size: 12px; color: #94a3b8; margin-top: 4px; line-height: 1.5; }
+      .card {
+        background: rgba(20, 26, 39, 0.72);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        border-radius: 14px;
+        padding: 14px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .field label { display: block; font-size: 11px; color: #94a3b8; margin-bottom: 5px; }
+      .field input[type="text"] {
+        width: 100%; padding: 9px 12px; border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(7, 10, 16, 0.7); color: #eef2f8;
+        font-family: Consolas, monospace; font-size: 12px; outline: none;
+      }
+      .field select {
+        width: 100%; padding: 8px 10px; border-radius: 10px;
+        border: 1px solid rgba(0, 229, 255, 0.28);
+        background: #0d121c; color: #eef2f8;
+        font-size: 12px; outline: none; cursor: pointer;
+      }
+      .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; font-size: 12px; color: #cbd5e1; }
+      .checks label { display: flex; align-items: center; gap: 7px; cursor: pointer; }
+      .checks input { accent-color: #00e5ff; width: 15px; height: 15px; }
+      .prog-wrap { display: none; flex-direction: column; gap: 8px; }
+      .prog-bar { height: 8px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; }
+      .prog-fill {
+        height: 100%; width: 0%; border-radius: 999px;
+        background: linear-gradient(90deg, #00e5ff 0%, #a855f7 100%);
+        transition: width 180ms ease;
+      }
+      .prog-text { display: flex; justify-content: space-between; font-size: 11px; color: #94a3b8; }
+      .footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 8px;
+      }
+      .sig { font-size: 11px; color: #64748b; }
+      .sig span { color: #00e5ff; font-weight: 700; }
+      .actions { display: flex; gap: 10px; }
+      .btn {
+        padding: 9px 20px; border-radius: 11px; font-size: 12px; font-weight: 700;
+        cursor: pointer; border: 1px solid rgba(255,255,255,0.12);
+        background: transparent; color: #eef2f8;
+      }
+      .btn-primary {
+        border: none;
+        background: linear-gradient(135deg, #00e5ff 0%, #38bdf8 100%);
+        color: #020617;
+        box-shadow: 0 0 20px rgba(0, 229, 255, 0.28);
+      }
+      .btn-danger {
+        border: none;
+        background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+        color: #ffffff;
+      }
+      .btn:disabled { opacity: 0.45; cursor: default; }
+      .error { color: #fb7185; font-size: 11px; display: none; }
+    </style>
+  </head>
+  <body oncontextmenu="return false">
+    <div class="shell">
+      <div class="titlebar" data-tauri-drag-region>
+        <div class="brand" data-tauri-drag-region>
+          <img src="keyflow-icon.png" width="22" height="22" alt="KeyFlow" />
+          <span>KeyFlow Setup</span>
+          <small id="ver-badge">v0.1.0</small>
+        </div>
+        <div class="win-btns">
+          <button class="win-btn" id="btn-min">—</button>
+          <button class="win-btn close" id="btn-close">×</button>
+        </div>
+      </div>
+
+      <div class="body">
+        <div class="hero">
+          <img src="keyflow-icon.png" width="60" height="60" alt="KeyFlow" />
+          <div>
+            <h1 id="hero-title">Install KeyFlow</h1>
+            <p id="hero-desc">
+              Ultra-fast multi-segment Windows Download Manager with live speed pill, media engine, and universal browser extension.
+            </p>
+          </div>
+        </div>
+
+        <div class="card" id="options-card">
+          <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:12px;">
+            <div class="field">
+              <label>Installation Folder</label>
+              <input type="text" id="install-dir" value="C:\Program Files\KeyFlow" />
+            </div>
+            <div class="field">
+              <label>Default Language</label>
+              <select id="sel-lang">
+                <option value="en" selected>English (Default)</option>
+                <option value="ar">العربية (Arabic)</option>
+                <option value="fr">Français (French)</option>
+                <option value="de">Deutsch (German)</option>
+                <option value="es">Español (Spanish)</option>
+                <option value="pt">Português (Portuguese)</option>
+                <option value="ru">Русский (Russian)</option>
+                <option value="zh">中文 简体 (Chinese)</option>
+                <option value="zh-TW">中文 繁體 (Traditional)</option>
+                <option value="ja">日本語 (Japanese)</option>
+                <option value="ko">한국어 (Korean)</option>
+                <option value="tr">Türkçe (Turkish)</option>
+                <option value="it">Italiano (Italian)</option>
+                <option value="nl">Nederlands (Dutch)</option>
+                <option value="pl">Polski (Polish)</option>
+                <option value="uk">Українська (Ukrainian)</option>
+                <option value="hi">हिन्दी (Hindi)</option>
+                <option value="id">Bahasa Indonesia</option>
+                <option value="vi">Tiếng Việt</option>
+                <option value="th">ไทย (Thai)</option>
+                <option value="sv">Svenska (Swedish)</option>
+                <option value="fa">فارسی (Persian)</option>
+                <option value="ur">اردو (Urdu)</option>
+                <option value="ro">Română (Romanian)</option>
+                <option value="el">Ελληνικά (Greek)</option>
+              </select>
+            </div>
+          </div>
+          <div class="checks">
+            <label><input type="checkbox" id="chk-widget" checked /> Enable Floating Live Speed Pill</label>
+            <label><input type="checkbox" id="chk-smart-cat" checked /> Smart Category Subfolders</label>
+            <label><input type="checkbox" id="chk-desktop" checked /> Create Desktop Shortcut</label>
+            <label><input type="checkbox" id="chk-start" checked /> Create Start Menu Entry</label>
+          </div>
+        </div>
+
+        <div class="card prog-wrap" id="prog-card">
+          <div class="prog-text">
+            <span id="prog-msg">Preparing...</span>
+            <span id="prog-pct" style="font-family:monospace;color:#00e5ff;font-weight:700;">0%</span>
+          </div>
+          <div class="prog-bar"><div class="prog-fill" id="prog-fill"></div></div>
+        </div>
+
+        <div class="error" id="err-box"></div>
+
+        <div class="footer">
+          <div class="sig">Crafted by <span>TechnoKeys</span> Studio</div>
+          <div class="actions">
+            <button class="btn" id="btn-cancel">Cancel</button>
+            <button class="btn btn-primary" id="btn-action">Install Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const { invoke } = window.__TAURI__.core;
+      const { listen } = window.__TAURI__.event;
+      const win = window.__TAURI__.window.getCurrentWindow();
+
+      const heroTitle = document.getElementById("hero-title");
+      const heroDesc = document.getElementById("hero-desc");
+      const optionsCard = document.getElementById("options-card");
+      const progCard = document.getElementById("prog-card");
+      const progMsg = document.getElementById("prog-msg");
+      const progPct = document.getElementById("prog-pct");
+      const progFill = document.getElementById("prog-fill");
+      const errBox = document.getElementById("err-box");
+      const btnAction = document.getElementById("btn-action");
+      const btnCancel = document.getElementById("btn-cancel");
+      const dirInput = document.getElementById("install-dir");
+
+      let mode = "install";
+      let installedExe = "";
+      let finished = false;
+
+      document.getElementById("btn-min").onclick = () => win.minimize();
+      document.getElementById("btn-close").onclick = () => win.close();
+      btnCancel.onclick = () => win.close();
+
+      listen("installer://progress", (ev) => {
+        const { pct, message } = ev.payload;
+        progPct.textContent = `${pct}%`;
+        progMsg.textContent = message;
+        progFill.style.width = `${pct}%`;
+      });
+
+      invoke("get_bootstrap").then((info) => {
+        mode = info.mode;
+        document.getElementById("ver-badge").textContent = `v${info.version}`;
+        dirInput.value = info.defaultDir;
+        if (mode === "update") {
+          heroTitle.textContent = "Update / Reinstall KeyFlow";
+          heroDesc.textContent = "Existing installation detected. KeyFlow will cleanly update binaries while preserving your downloads.";
+          btnAction.textContent = "Update KeyFlow";
+        } else if (mode === "uninstall") {
+          heroTitle.textContent = "Uninstall KeyFlow";
+          heroDesc.textContent = "Completely removes KeyFlow binaries, shortcuts, registry entries, and WebView2 cache.";
+          optionsCard.style.display = "none";
+          btnAction.textContent = "Uninstall Completely";
+          btnAction.className = "btn btn-danger";
+        }
+      });
+
+      btnAction.onclick = async () => {
+        if (finished) {
+          if (mode !== "uninstall" && installedExe) {
+            await invoke("launch_de_elevated", { exePath: installedExe });
+          }
+          win.close();
+          return;
+        }
+
+        btnAction.disabled = true;
+        btnCancel.disabled = true;
+        errBox.style.display = "none";
+        optionsCard.style.display = "none";
+        progCard.style.display = "flex";
+
+        try {
+          if (mode === "uninstall") {
+            await invoke("run_uninstall");
+            finished = true;
+            btnAction.disabled = false;
+            btnAction.className = "btn btn-primary";
+            btnAction.textContent = "Finish & Close";
+          } else {
+            installedExe = await invoke("run_install", {
+              installDir: dirInput.value,
+              desktopShortcut: document.getElementById("chk-desktop").checked,
+              startMenuShortcut: document.getElementById("chk-start").checked,
+              language: document.getElementById("sel-lang").value,
+              widgetEnabled: document.getElementById("chk-widget").checked,
+              smartCategoryFolders: document.getElementById("chk-smart-cat").checked,
+            });
+            finished = true;
+            btnAction.disabled = false;
+            btnAction.textContent = "Launch KeyFlow";
+          }
+        } catch (e) {
+          errBox.textContent = String(e);
+          errBox.style.display = "block";
+          btnAction.disabled = false;
+          btnCancel.disabled = false;
+        }
+      };
+    </script>
+  </body>
+</html>

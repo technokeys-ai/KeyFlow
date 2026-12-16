@@ -1,0 +1,12 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/keyflow-core",
+    "src-tauri",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["TechnoKeys"]
+license = "MIT"

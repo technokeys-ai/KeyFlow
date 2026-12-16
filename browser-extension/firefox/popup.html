@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>KeyFlow Companion</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        width: 290px;
+        background: #0b0e14;
+        color: #eef2f8;
+        font-family: "Segoe UI", system-ui, sans-serif;
+        padding: 14px;
+      }
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 10px;
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+        margin-bottom: 12px;
+      }
+      .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
+      .badge {
+        font-size: 10px;
+        font-weight: 700;
+        padding: 3px 8px;
+        border-radius: 999px;
+      }
+      .online { background: rgba(16,185,129,0.16); color: #10b981; border: 1px solid rgba(16,185,129,0.35); }
+      .offline { background: rgba(244,63,94,0.16); color: #f43f5e; border: 1px solid rgba(244,63,94,0.35); }
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 10px;
+        border-radius: 10px;
+        background: rgba(255,255,255,0.04);
+        border: 1px solid rgba(255,255,255,0.08);
+        margin-bottom: 8px;
+        font-size: 12px;
+      }
+      input[type="checkbox"] { accent-color: #00e5ff; width: 15px; height: 15px; cursor: pointer; }
+      button {
+        width: 100%;
+        padding: 8px 12px;
+        border-radius: 10px;
+        border: 1px solid rgba(0,229,255,0.35);
+        background: rgba(0,229,255,0.12);
+        color: #00e5ff;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 4px;
+      }
+      button:hover { background: rgba(0,229,255,0.2); }
+      .footer {
+        margin-top: 10px;
+        text-align: center;
+        font-size: 10px;
+        color: #8b9bb4;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <div class="brand">
+        <img src="icons/32x32.png" width="22" height="22" alt="KeyFlow" />
+        <span>KeyFlow</span>
+      </div>
+      <span id="status-badge" class="badge offline">Checking...</span>
+    </div>
+
+    <label class="row">
+      <span>Auto-Intercept Downloads</span>
+      <input type="checkbox" id="chk-enabled" />
+    </label>
+
+    <label class="row">
+      <span>Floating Video Capture Button</span>
+      <input type="checkbox" id="chk-floating" />
+    </label>
+
+    <button id="btn-exclude">Exclude Current Site</button>
+    <button id="btn-capture-page" style="border-color:rgba(168,85,247,0.4);background:rgba(168,85,247,0.14);color:#c084fc;">
+      Send Current Page to KeyFlow
+    </button>
+
+    <div class="footer">Hold <strong>Alt + Click</strong> to bypass • TechnoKeys Studio</div>
+    <script src="popup.js"></script>
+  </body>
+</html>
