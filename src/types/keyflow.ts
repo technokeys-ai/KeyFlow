@@ -102,6 +102,7 @@ export interface AppSettings {
   widgetOpacity: number;
   widgetSize: "compact" | "normal" | "expanded";
   widgetShowPing: boolean;
+  widgetAlwaysOnTop: boolean;
   autoVerifyClipboardHash: boolean;
   minimizeToTray: boolean;
   autoGamingMode: boolean;

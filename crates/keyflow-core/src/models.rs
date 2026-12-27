@@ -248,6 +248,8 @@ pub struct AppSettings {
     pub widget_opacity: f64,
     pub widget_size: String,
     pub widget_show_ping: bool,
+    #[serde(default = "default_true")]
+    pub widget_always_on_top: bool,
     pub auto_verify_clipboard_hash: bool,
     pub minimize_to_tray: bool,
     #[serde(default)]
@@ -289,6 +291,7 @@ impl Default for AppSettings {
             widget_opacity: 0.92,
             widget_size: "normal".to_string(),
             widget_show_ping: true,
+            widget_always_on_top: true,
             auto_verify_clipboard_hash: true,
             minimize_to_tray: true,
             auto_gaming_mode: false,

@@ -29,6 +29,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
   widgetOpacity: 0.92,
   widgetSize: "normal",
   widgetShowPing: true,
+  widgetAlwaysOnTop: true,
   autoVerifyClipboardHash: true,
   minimizeToTray: true,
   autoGamingMode: false,

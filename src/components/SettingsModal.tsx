@@ -169,11 +169,18 @@ export const SettingsModal: React.FC<Props> = ({
                   className="kf-range w-full"
                 />
               </div>
-              <KeyFlowToggle
-                checked={draft.widgetShowPing}
-                onChange={(widgetShowPing) => updateDraft({ widgetShowPing })}
-                label={t.showPing}
-              />
+              <div className="space-y-2">
+                <KeyFlowToggle
+                  checked={draft.widgetShowPing}
+                  onChange={(widgetShowPing) => updateDraft({ widgetShowPing })}
+                  label={t.showPing}
+                />
+                <KeyFlowToggle
+                  checked={draft.widgetAlwaysOnTop}
+                  onChange={(widgetAlwaysOnTop) => updateDraft({ widgetAlwaysOnTop })}
+                  label="Always on Top"
+                />
+              </div>
             </div>
           </div>
 

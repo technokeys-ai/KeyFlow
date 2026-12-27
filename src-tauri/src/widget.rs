@@ -29,7 +29,7 @@ pub fn apply_widget_settings(app: &AppHandle, settings: &AppSettings) {
                 let _ = win.set_position(Position::Logical(LogicalPosition::new(x, y)));
             }
         }
-        let _ = win.set_always_on_top(true);
+        let _ = win.set_always_on_top(settings.widget_always_on_top);
         let _ = win.show();
     } else {
         let _ = win.hide();
